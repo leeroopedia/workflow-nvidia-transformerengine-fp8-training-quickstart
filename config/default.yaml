@@ -1,0 +1,26 @@
+# Default configuration for FP8 Training Quickstart
+# Adjust these parameters based on your GPU memory and model requirements.
+
+model:
+  hidden_size: 4096
+  ffn_hidden_size: 16384
+  num_attention_heads: 32
+  layernorm_eps: 1.0e-5
+  attention_dropout: 0.1
+  hidden_dropout: 0.1
+
+data:
+  sequence_length: 2048
+  batch_size: 4
+  dtype: bfloat16  # bfloat16 or float16
+
+fp8:
+  enabled: true
+  recipe: delayed  # "delayed" or "current"
+  fp8_format: HYBRID  # E4M3 forward, E5M2 backward
+  amax_history_len: 16
+  amax_compute_algo: max  # "max" or "most_recent"
+
+benchmark:
+  warmup_iters: 10
+  timing_iters: 100
